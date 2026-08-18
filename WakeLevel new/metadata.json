@@ -1,0 +1,6 @@
+{
+  "name": "WakeLevel",
+  "description": "Вейкборд-трекер, база 336 трюков, спортивный грейдинг, персональный AI-тренер и гид райдера",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

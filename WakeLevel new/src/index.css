@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    max-width: 100vw;
+    width: 100%;
+  }
+  body {
+    background-color: #0B0E14;
+    color: #F3F4F6;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    max-width: 100vw;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Universal Smooth Button Physics & Micro-Interactions */
+  button, 
+  [role="button"], 
+  a, 
+  .interactive-button,
+  .interactive-card {
+    transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: center center;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  button:not(:disabled):active, 
+  [role="button"]:not(:disabled):active, 
+  .interactive-button:not(:disabled):active {
+    transform: scale(0.955) translateY(1px);
+    filter: brightness(1.15);
+  }
+
+  /* Smooth inputs and focus */
+  input, select, textarea {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* ==========================================================================
+   LIQUID GLASS (iOS 26) OPTICAL SHADERS & STYLES
+   Ultra-translucent, refractive glassmorphism inspired by Apple iOS 26 & macOS
+   Crystalline transparency, specular highlights, precision rim-lighting & fluid optics
+   ========================================================================== */
+
+/* Base Liquid Glass Lens */
+.liquid-glass-btn,
+.liquid-glass-cyan,
+.liquid-glass-purple,
+.liquid-glass-lime,
+.liquid-glass-amber,
+.liquid-glass-rose,
+.liquid-glass-neutral {
+  position: relative;
+  isolation: isolate;
+  backdrop-filter: blur(28px) saturate(210%) brightness(108%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(108%);
+  overflow: hidden;
+  transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Specular High-Gloss Refraction (Apple Top Lens Rim Light) */
+.liquid-glass-btn::before,
+.liquid-glass-cyan::before,
+.liquid-glass-purple::before,
+.liquid-glass-lime::before,
+.liquid-glass-amber::before,
+.liquid-glass-rose::before,
+.liquid-glass-neutral::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.02) 75%, transparent 100%);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.8;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Fluid Sheen Wave on Hover */
+.liquid-glass-btn::after,
+.liquid-glass-cyan::after,
+.liquid-glass-purple::after,
+.liquid-glass-lime::after,
+.liquid-glass-amber::after,
+.liquid-glass-rose::after,
+.liquid-glass-neutral::after {
+  content: '';
+  position: absolute;
+  inset: -100%;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+  opacity: 0;
+  transform: translateY(-20%) scale(0.8);
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.liquid-glass-btn:hover::after,
+.liquid-glass-cyan:hover::after,
+.liquid-glass-purple:hover::after,
+.liquid-glass-lime:hover::after,
+.liquid-glass-amber:hover::after,
+.liquid-glass-rose:hover::after,
+.liquid-glass-neutral:hover::after {
+  opacity: 0.5;
+  transform: translateY(0%) scale(1);
+}
+
+.liquid-glass-btn:active::before,
+.liquid-glass-cyan:active::before,
+.liquid-glass-purple:active::before,
+.liquid-glass-lime:active::before,
+.liquid-glass-amber:active::before,
+.liquid-glass-rose:active::before,
+.liquid-glass-neutral:active::before {
+  opacity: 0.4;
+}
+
+/* 1. Electric Cyan Liquid Glass (Apple Translucent Cyan) */
+.liquid-glass-cyan {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.18) 0%, rgba(6, 182, 212, 0.08) 50%, rgba(14, 116, 144, 0.16) 100%) !important;
+  border: 1px solid rgba(0, 240, 255, 0.35) !important;
+  border-top-color: rgba(255, 255, 255, 0.75) !important;
+  border-bottom-color: rgba(0, 240, 255, 0.15) !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  box-shadow: 
+    inset 0 1.2px 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1.5px 0 rgba(0, 30, 45, 0.3),
+    0 4px 20px -2px rgba(0, 240, 255, 0.25),
+    0 10px 30px -4px rgba(0, 0, 0, 0.4);
+}
+
+.liquid-glass-cyan:hover {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.28) 0%, rgba(6, 182, 212, 0.14) 50%, rgba(14, 116, 144, 0.26) 100%) !important;
+  border-color: rgba(0, 240, 255, 0.6) !important;
+  border-top-color: #FFFFFF !important;
+  box-shadow: 
+    inset 0 1.8px 1.5px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 2px 0 rgba(0, 30, 45, 0.4),
+    0 6px 26px 0 rgba(0, 240, 255, 0.4),
+    0 12px 36px -2px rgba(0, 0, 0, 0.5);
+  transform: translateY(-1px) scale(1.01);
+  filter: brightness(1.08);
+}
+
+/* 2. Ultra Violet / Purple Liquid Glass (AI Coach & Specials) */
+.liquid-glass-purple {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.18) 0%, rgba(126, 34, 206, 0.08) 50%, rgba(88, 28, 135, 0.16) 100%) !important;
+  border: 1px solid rgba(192, 132, 252, 0.35) !important;
+  border-top-color: rgba(255, 255, 255, 0.75) !important;
+  border-bottom-color: rgba(147, 51, 234, 0.15) !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  box-shadow: 
+    inset 0 1.2px 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1.5px 0 rgba(45, 10, 70, 0.3),
+    0 4px 20px -2px rgba(168, 85, 247, 0.25),
+    0 10px 30px -4px rgba(0, 0, 0, 0.4);
+}
+
+.liquid-glass-purple:hover {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.28) 0%, rgba(126, 34, 206, 0.14) 50%, rgba(88, 28, 135, 0.26) 100%) !important;
+  border-color: rgba(192, 132, 252, 0.6) !important;
+  border-top-color: #FFFFFF !important;
+  box-shadow: 
+    inset 0 1.8px 1.5px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 2px 0 rgba(45, 10, 70, 0.4),
+    0 6px 26px 0 rgba(168, 85, 247, 0.45),
+    0 12px 36px -2px rgba(0, 0, 0, 0.5);
+  transform: translateY(-1px) scale(1.01);
+  filter: brightness(1.08);
+}
+
+/* 3. Neon Lime Liquid Glass (Achievements & High Grades) */
+.liquid-glass-lime {
+  background: linear-gradient(135deg, rgba(191, 255, 0, 0.18) 0%, rgba(132, 204, 22, 0.08) 50%, rgba(77, 124, 15, 0.16) 100%) !important;
+  border: 1px solid rgba(191, 255, 0, 0.35) !important;
+  border-top-color: rgba(255, 255, 255, 0.75) !important;
+  border-bottom-color: rgba(191, 255, 0, 0.15) !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  box-shadow: 
+    inset 0 1.2px 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1.5px 0 rgba(20, 45, 0, 0.3),
+    0 4px 20px -2px rgba(191, 255, 0, 0.25),
+    0 10px 30px -4px rgba(0, 0, 0, 0.4);
+}
+
+.liquid-glass-lime:hover {
+  background: linear-gradient(135deg, rgba(191, 255, 0, 0.28) 0%, rgba(132, 204, 22, 0.14) 50%, rgba(77, 124, 15, 0.26) 100%) !important;
+  border-color: rgba(191, 255, 0, 0.6) !important;
+  border-top-color: #FFFFFF !important;
+  box-shadow: 
+    inset 0 1.8px 1.5px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 2px 0 rgba(20, 45, 0, 0.4),
+    0 6px 26px 0 rgba(191, 255, 0, 0.4),
+    0 12px 36px -2px rgba(0, 0, 0, 0.5);
+  transform: translateY(-1px) scale(1.01);
+  filter: brightness(1.08);
+}
+
+/* 4. Amber / Gold Liquid Glass */
+.liquid-glass-amber {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(217, 119, 6, 0.08) 50%, rgba(146, 64, 14, 0.16) 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.35) !important;
+  border-top-color: rgba(255, 255, 255, 0.75) !important;
+  border-bottom-color: rgba(245, 158, 11, 0.15) !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  box-shadow: 
+    inset 0 1.2px 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1.5px 0 rgba(50, 25, 0, 0.3),
+    0 4px 20px -2px rgba(245, 158, 11, 0.25),
+    0 10px 30px -4px rgba(0, 0, 0, 0.4);
+}
+
+.liquid-glass-amber:hover {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.28) 0%, rgba(217, 119, 6, 0.14) 50%, rgba(146, 64, 14, 0.26) 100%) !important;
+  border-color: rgba(251, 191, 36, 0.6) !important;
+  border-top-color: #FFFFFF !important;
+  box-shadow: 
+    inset 0 1.8px 1.5px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 2px 0 rgba(50, 25, 0, 0.4),
+    0 6px 26px 0 rgba(245, 158, 11, 0.4),
+    0 12px 36px -2px rgba(0, 0, 0, 0.5);
+  transform: translateY(-1px) scale(1.01);
+  filter: brightness(1.08);
+}
+
+/* 5. Rose / Coral Liquid Glass */
+.liquid-glass-rose {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.18) 0%, rgba(225, 29, 72, 0.08) 50%, rgba(159, 18, 57, 0.16) 100%) !important;
+  border: 1px solid rgba(251, 113, 133, 0.35) !important;
+  border-top-color: rgba(255, 255, 255, 0.75) !important;
+  border-bottom-color: rgba(244, 63, 94, 0.15) !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  box-shadow: 
+    inset 0 1.2px 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1.5px 0 rgba(55, 5, 20, 0.3),
+    0 4px 20px -2px rgba(244, 63, 94, 0.25),
+    0 10px 30px -4px rgba(0, 0, 0, 0.4);
+}
+
+.liquid-glass-rose:hover {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.28) 0%, rgba(225, 29, 72, 0.14) 50%, rgba(159, 18, 57, 0.26) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.6) !important;
+  border-top-color: #FFFFFF !important;
+  box-shadow: 
+    inset 0 1.8px 1.5px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 2px 0 rgba(55, 5, 20, 0.4),
+    0 6px 26px 0 rgba(244, 63, 94, 0.45),
+    0 12px 36px -2px rgba(0, 0, 0, 0.5);
+  transform: translateY(-1px) scale(1.01);
+  filter: brightness(1.08);
+}
+
+/* 6. Translucent Crystal Glass (Apple Translucent Neutral / Controls / Nav) */
+.liquid-glass-neutral {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(0, 0, 0, 0.12) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-top-color: rgba(255, 255, 255, 0.5) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.25) !important;
+  color: #F3F4F6 !important;
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 1.5px 0 rgba(0, 0, 0, 0.3),
+    0 4px 16px 0 rgba(0, 0, 0, 0.25);
+}
+
+.liquid-glass-neutral:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(0, 0, 0, 0.16) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  border-top-color: rgba(255, 255, 255, 0.75) !important;
+  color: #FFFFFF !important;
+  box-shadow: 
+    inset 0 1.5px 1.2px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 1.5px 0 rgba(0, 0, 0, 0.35),
+    0 6px 20px 0 rgba(0, 0, 0, 0.35);
+  transform: translateY(-1px) scale(1.01);
+  filter: brightness(1.08);
+}
+
+/* 7. Active Nav Tab Liquid Glass Capsule */
+.liquid-glass-active-tab {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(0, 240, 255, 0.12) 100%) !important;
+  border: 1px solid rgba(0, 240, 255, 0.45) !important;
+  border-top-color: rgba(255, 255, 255, 0.75) !important;
+  color: #00F0FF !important;
+  box-shadow: 
+    inset 0 1.2px 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 16px rgba(0, 240, 255, 0.25);
+}
+
+/* Global Liquid Glass Theme Mode (when enabled) */
+.liquid-mode-active button:not(.no-liquid),
+.liquid-mode-active [role="button"]:not(.no-liquid) {
+  backdrop-filter: blur(28px) saturate(210%) brightness(108%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(108%);
+  transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Enhancing primary action buttons in Liquid Glass mode */
+.liquid-mode-active button.bg-gradient-to-r,
+.liquid-mode-active button.bg-\[\#00F0FF\],
+.liquid-mode-active button.bg-cyan-500,
+.liquid-mode-active button.bg-purple-600,
+.liquid-mode-active button.bg-red-600,
+.liquid-mode-active button.bg-emerald-500 {
+  box-shadow: 
+    inset 0 1.2px 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1.2px 1.5px 0 rgba(0, 0, 0, 0.3),
+    0 6px 24px -2px rgba(0, 0, 0, 0.35);
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* Enhancing dark / neutral / secondary buttons in Liquid Glass mode */
+.liquid-mode-active button.bg-\[\#0B0E14\],
+.liquid-mode-active button.bg-\[\#151921\],
+.liquid-mode-active button.bg-white\/5,
+.liquid-mode-active button.bg-white\/10 {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(0, 0, 0, 0.15) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 1.5px 0 rgba(0, 0, 0, 0.3),
+    0 4px 16px 0 rgba(0, 0, 0, 0.25);
+}
+
+.liquid-mode-active button.bg-\[\#0B0E14\]:hover,
+.liquid-mode-active button.bg-\[\#151921\]:hover,
+.liquid-mode-active button.bg-white\/5:hover,
+.liquid-mode-active button.bg-white\/10:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(0, 0, 0, 0.18) 100%);
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 
+    inset 0 1.5px 1.2px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 1.5px 0 rgba(0, 0, 0, 0.35),
+    0 6px 20px 0 rgba(0, 0, 0, 0.35);
+  transform: translateY(-1px) scale(1.01);
+  filter: brightness(1.08);
+}
+
+/* Montserrat Bold Utility & Italic Override */
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+/* Transform all italic elements to Montserrat Bold font */
+.italic {
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+}
+
+/* Custom glow and scrollbar utilities for Immersive UI */
+.glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+.glow-lime {
+  box-shadow: 0 0 15px rgba(191, 255, 0, 0.4);
+}
+
+.glow-cyan-lg {
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
+}
+
+.glow-amber {
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0E14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2838;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00F0FF;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulseGlow {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+
